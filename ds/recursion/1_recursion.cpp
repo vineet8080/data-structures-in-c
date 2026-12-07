@@ -72,3 +72,24 @@ int main() {
     cout << nCr(n, r);
     return 0;
 }
+
+
+// binary to decimal
+
+#include <iostream>
+using namespace std;
+int dectobin(int num){
+    int ans=0,power=1;
+    while(num>0){
+        int r=num%2;
+        int q=num/2;
+        num=q;
+        ans = ans + r * power;
+        power=power*10;
+    }
+    return ans;
+}
+int main() {
+    cout<<dectobin(10);
+    return 0;
+}
