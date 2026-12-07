@@ -93,3 +93,24 @@ int main() {
     cout<<dectobin(10);
     return 0;
 }
+
+
+// decimal to binary
+
+#include <iostream>
+using namespace std;
+int bintodec(int num){
+    int ans=0,power=1;
+    while(num>0){
+        int r=num%10;
+        int q=num/10;
+        num=q;
+        ans = ans + r * power;
+        power=power*2;
+    }
+    return ans;
+}
+int main() {
+    cout<<bintodec(110);
+    return 0;
+}
