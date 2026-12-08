@@ -114,3 +114,23 @@ int main() {
     cout<<bintodec(110);
     return 0;
 }
+
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int main() {
+    int num[]={12,123,23,12312,21,2,-3};
+    int size=7;
+    int small= INT_MAX;
+    int large= INT_MIN;
+    for(int i=0;i<size;i++){
+        small=min(num[i],small);
+        large=max(num[i],large);
+    }
+    cout<<small<<endl;
+    cout<<large<<endl;
+    
+    
+    return 0;
+}
