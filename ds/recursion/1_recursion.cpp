@@ -198,3 +198,30 @@ public:
         }
         return ans;
     }
+
+
+// maximum subarray sum 
+// 1.broute approach
+
+#include <iostream>
+using namespace std;
+#include <climits>
+
+int main() {
+    int n=7;
+    int arr[]={12,2,21,2,1,211,2};
+    int maxsum=INT_MIN;
+    for(int str=0;str<n;str++){
+            int curentsum=0;
+        for(int end=str;end<n;end++){
+            curentsum=curentsum+arr[end];
+            maxsum=max(curentsum,maxsum);
+            
+        }
+    }
+    cout<<maxsum;
+    return 0;
+}
+
+
+
