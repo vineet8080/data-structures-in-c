@@ -243,3 +243,35 @@ public:
 };
 
 
+
+// two pair sum 
+
+
+#include <iostream>
+using namespace std;
+#include <vector>
+
+int main() { 
+    vector<int> nums={2,3,2,12,14,21,22};
+    int target=16;
+    int n=nums.size();
+    
+    int i=0,j=n-1;
+    while(i<j){  
+    int pairsum=nums[i]+nums[j];
+        if (pairsum>target){
+            j--;
+        }else if(pairsum<target){
+            i--;
+        }else {
+            cout << nums[i] << " " << nums[j]<<endl;
+            cout<<"index"<<endl<<i<<" " <<j;
+            return 0;
+        }
+
+ 
+}
+    cout << "Pair not found";
+    return 0;
+};
+
