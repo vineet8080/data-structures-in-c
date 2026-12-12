@@ -342,3 +342,26 @@ public:
         return maxprofit;
     }
 };
+
+
+//Container With Most Water 
+
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int lf=0,rf=height.size()-1;
+        int ans=0;
+        while(rf>lf){
+            int wight=rf-lf;
+            int ht=min(height[rf],height[lf]);
+            int area=wight*ht;
+            ans=max(ans,area);
+            if(height[rf]>height[lf]){
+                lf++;
+            }else{
+                rf--;
+            }
+        }
+        return ans;
+    }
+};
