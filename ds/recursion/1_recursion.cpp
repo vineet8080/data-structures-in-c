@@ -74,7 +74,7 @@ int main() {
 }
 
 
-// binary to decimal
+// decimal to binary
 
 #include <iostream>
 using namespace std;
@@ -95,7 +95,7 @@ int main() {
 }
 
 
-// decimal to binary
+// binary to decimal
 
 #include <iostream>
 using namespace std;
@@ -199,7 +199,7 @@ public:
         return ans;
     }
 
-
+}
 // maximum subarray sum 
 // 1.broute approach
 
