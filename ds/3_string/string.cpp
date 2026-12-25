@@ -98,3 +98,34 @@ public:
     }
 };
 
+//recerse word in string
+
+
+class Solution {
+public:
+    string reverseWords(string s) {
+        s+=" ";
+        vector<string>words;
+        int i=0;
+        int n=s.length();
+        string temp="";
+       for(char ch : s){
+        if(ch!=' '){
+            temp=temp+ch;
+        }
+        else{
+            if(temp.empty()) continue;
+            words.push_back(temp);
+            temp.clear();
+        }
+
+       }
+       reverse(words.begin(),words.end());
+       string ans="";
+       for(int i=0; i<words.size(); i++){
+        ans+=" "+ words[i];
+       }
+       return ans.substr(1);
+        
+    }
+};
