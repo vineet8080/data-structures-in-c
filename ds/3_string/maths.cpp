@@ -36,3 +36,35 @@ public:
         return rev;
     }
 };
+
+
+//Palindrome Number   //9
+class Solution {
+public:
+    bool isPalindrome(int n) {
+        int original = n;
+        int rev = 0;
+
+        if (n < 0) {
+            return false;
+        }
+
+        while (n != 0) {
+            int dgt = n % 10;
+
+            if (rev > INT_MAX / 10 ||
+                (rev == INT_MAX / 10 && dgt > 7)) {
+                return false;
+            }
+
+            rev = rev * 10 + dgt;
+            n = n / 10;
+        }
+
+        if (rev == original) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+};
