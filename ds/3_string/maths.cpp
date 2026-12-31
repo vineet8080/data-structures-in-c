@@ -134,3 +134,76 @@ public:
         return false;
     }
 };
+
+
+
+//spiral matrix 
+
+class Solution {
+public:
+    vector<int> spiralOrder(vector<vector<int>>& mat) {
+        vector<int> ans;
+        int m=mat.size(), n=mat[0].size();
+        int srow=0,erow=m-1,scol=0,ecol=n-1;
+
+        while(srow<=erow  && scol<= ecol){
+            //top
+            for(int j=scol;j<=ecol;j++){
+                ans.push_back(mat[srow][j]);
+            }
+
+            //right
+            for(int i=srow+1; i<=erow;i++){
+                ans.push_back(mat[i][ecol]);
+            }
+
+            //bottum
+            for(int j=ecol-1; j>=scol; j--){
+                if(srow==erow){
+                    break;
+                }
+                ans.push_back(mat[erow][j]);
+                
+            }
+
+            //left
+            for(int i=erow-1; i>=srow+1 ; i--){
+                if(scol==ecol){
+                    break;
+                }
+                ans.push_back(mat[i][scol]);
+                
+            }
+            
+            srow++;
+            erow--;
+            scol++;
+            ecol--;
+        }
+        return ans;
+    }
+};
+
+
+//two sum
+
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int tar) {
+        unordered_map<int, int > m;
+        vector<int> ans;
+        int  n=nums.size();
+
+        for(int i=0; i<n; i++){
+            int first= nums[i];
+            int sec = tar - first;
+            if(m.find(sec)!= m.end()){
+                ans.push_back(i);
+                ans.push_back(m[sec]);
+                break;
+            }
+            m[first]=i;
+        }
+        return ans;
+    }
+};
